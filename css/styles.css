@@ -106,8 +106,7 @@ footer {
   align-items: center;
 }
 
-.footer-list-social-media img,
-.footer-equipos img {
+.footer-list-social-media img {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -117,6 +116,14 @@ footer {
   border-radius: 50%;
   transition: all 0.3s ease;
   padding: 0.8rem;
+}
+
+.footer-equipos img {
+  width: 100%;
+  max-width:100rem;
+  height: auto;
+  border-radius: 0.8rem;
+  object-fit: contain;
 }
 
 .footer-titulo-equipos {

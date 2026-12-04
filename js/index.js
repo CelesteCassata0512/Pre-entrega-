@@ -1,0 +1,60 @@
+import { obtenerCarrito } from "./storage.js";
+import { actualizarContador } from "./ui.js";
+import { agregarAlCarrito } from "./funcionesCarrito.js";
+
+const renderizarProductos = () => {
+  const contenedor = document.getElementById("contenedor-tarjetas");
+
+  fetch("./data/productos.json")
+    .then((response) => response.json())
+    .then((data) => {
+      data.forEach((producto) => {
+        // creamos los articles y sus contenidos
+        const tarjeta = document.createElement("article");
+        tarjeta.classList.add("card", "text-dark");
+
+        
+        const img = document.createElement("img");
+        img.src = producto.img;
+        img.alt = producto.nombre;
+
+        const titulo = document.createElement("h3");
+        titulo.classList.add("product-title");
+        titulo.textContent = producto.nombre;
+
+        const descripcion = document.createElement("p");
+        descripcion.classList.add("product-description");
+        descripcion.textContent = producto.descripción ?? producto.descripcion ?? "";
+
+        const precio = document.createElement("p");
+        precio.classList.add("product-price");
+        precio.textContent = producto.precio;
+
+        const boton = document.createElement("button");
+        boton.classList.add("btn", "bg-secondary", "text-dark");
+        boton.textContent = "Agregar al carrito";
+
+        boton.addEventListener("click", () => {
+        agregarAlCarrito(producto);
+        });
+
+tarjeta.append(img, titulo, descripcion, precio, boton);
+
+        // Armar la estructura
+        tarjeta.appendChild(img);
+        tarjeta.appendChild(titulo);
+        tarjeta.appendChild(precio);
+        tarjeta.appendChild(boton);
+
+        contenedor.appendChild(tarjeta);
+      });
+    })
+    .catch((error) => console.log(error));
+};
+
+
+document.addEventListener("DOMContentLoaded", () => {
+  const carrito = obtenerCarrito();
+  actualizarContador(carrito);
+  renderizarProductos();
+});
